@@ -1,0 +1,116 @@
+{
+  "name": "meok-trade-compliance",
+  "displayName": "MEOK Trade Compliance",
+  "description": "Sign + verify HMAC compliance attestations for global trade",
+  "version": 1,
+  "icon": "file:meok.svg",
+  "group": ["transform"],
+  "subtitle": "= {{$parameter[\"operation\"]}}",
+  "defaults": {
+    "name": "MEOK Trade Compliance"
+  },
+  "inputs": ["main"],
+  "outputs": ["main"],
+  "credentials": [
+    {
+      "name": "meokApi",
+      "required": false,
+      "displayOptions": {
+        "show": {
+          "operation": ["sign", "provision"]
+        }
+      }
+    }
+  ],
+  "properties": [
+    {
+      "displayName": "Operation",
+      "name": "operation",
+      "type": "options",
+      "noDataExpression": true,
+      "options": [
+        {
+          "name": "Verify",
+          "value": "verify",
+          "description": "Verify a signed attestation (public, no auth)",
+          "action": "Verify a signed attestation"
+        },
+        {
+          "name": "Sign",
+          "value": "sign",
+          "description": "Issue a new signed attestation (requires API key)",
+          "action": "Sign a new attestation"
+        },
+        {
+          "name": "Health",
+          "value": "health",
+          "description": "Check the API is up",
+          "action": "Check API health"
+        },
+        {
+          "name": "OpenAPI Spec",
+          "value": "openapi",
+          "description": "Fetch the OpenAPI 3.1 specification",
+          "action": "Fetch OpenAPI spec"
+        }
+      ],
+      "default": "verify"
+    },
+    {
+      "displayName": "Regulation",
+      "name": "regulation",
+      "type": "string",
+      "default": "",
+      "required": true,
+      "displayOptions": {
+        "show": {
+          "operation": ["sign"]
+        }
+      },
+      "placeholder": "EU_AI_ACT_ANNEX_III",
+      "description": "Regulation / framework being audited"
+    },
+    {
+      "displayName": "Entity",
+      "name": "entity",
+      "type": "string",
+      "default": "",
+      "required": true,
+      "displayOptions": {
+        "show": {
+          "operation": ["sign"]
+        }
+      },
+      "description": "Subject of the audit"
+    },
+    {
+      "displayName": "Score",
+      "name": "score",
+      "type": "number",
+      "default": 0,
+      "required": true,
+      "displayOptions": {
+        "show": {
+          "operation": ["sign"]
+        }
+      },
+      "typeOptions": {
+        "minValue": 0,
+        "maxValue": 100
+      }
+    },
+    {
+      "displayName": "Cert JSON",
+      "name": "cert",
+      "type": "json",
+      "default": "{}",
+      "required": true,
+      "displayOptions": {
+        "show": {
+          "operation": ["verify"]
+        }
+      },
+      "description": "Full signed cert payload as JSON"
+    }
+  ]
+}
